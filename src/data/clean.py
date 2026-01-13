@@ -72,7 +72,7 @@ def clean_data(input_dir='extracted_data', output_dir='cleaned_data'):
             logger.info(f"Répertoire créé: {output_dir}")
         
         # Création d'un sous-répertoire pour les visualisations
-        visual_dir = os.path.join(output_dir,'Vizualisations')
+        viz_dir = os.path.join(output_dir,'Vizualisations')
         
         # Chargement des données extraites
         sensor_data_path = os.path.join(input_dir, 'sensor_data.parquet')
@@ -96,11 +96,11 @@ def clean_data(input_dir='extracted_data', output_dir='cleaned_data'):
         sensor_df.dropna(inplace=True)
                 
         # 2. Suppression des lignes avec valeurs manquantes (ou imputation selon la stratégie)
-
+        
         logger.info(f"Lignes supprimées pour valeurs manquantes: {original_len - len(sensor_df)}")
         
         # 3. Vérification des doublons
-
+        duplicates = sensor_df.duplicated().sum()
         logger.info(f"Nombre de doublons dans les données capteurs: {duplicates}")
         sensor_df = sensor_df.drop_duplicates()
         
